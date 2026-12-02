@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>clockwork code — сайты, которые работают как механизм</title>
+  <meta name="description" content="Вёрстка по макету, сайты под ключ, Telegram-боты и поддержка на Linux VPS. Fullstack-разработка от Лёвы.">
+  <meta name="theme-color" content="#080808">
+  <meta property="og:title" content="clockwork code">
+  <meta property="og:description" content="Делаю сайты, которые работают как механизм. От вёрстки по макету до запуска на сервере.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/six-caps-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ======= SVG-библиотека: шестерёнки ======= -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- 10 зубьев — логотип -->
+      <symbol id="gear-logo" viewBox="-12.5 -12.5 25 25">
+        <path fill-rule="evenodd" d="M-1.61 -9.06L-1.28 -11.93A12 12 0 0 1 1.28 -11.93L1.61 -9.06A9.2 9.2 0 0 1 4.02 -8.27L5.98 -10.40A12 12 0 0 1 8.05 -8.90L6.63 -6.38A9.2 9.2 0 0 1 8.12 -4.33L10.95 -4.90A12 12 0 0 1 11.74 -2.47L9.11 -1.27A9.2 9.2 0 0 1 9.11 1.27L11.74 2.47A12 12 0 0 1 10.95 4.90L8.12 4.33A9.2 9.2 0 0 1 6.63 6.38L8.05 8.90A12 12 0 0 1 5.98 10.40L4.02 8.27A9.2 9.2 0 0 1 1.61 9.06L1.28 11.93A12 12 0 0 1 -1.28 11.93L-1.61 9.06A9.2 9.2 0 0 1 -4.02 8.27L-5.98 10.40A12 12 0 0 1 -8.05 8.90L-6.63 6.38A9.2 9.2 0 0 1 -8.12 4.33L-10.95 4.90A12 12 0 0 1 -11.74 2.47L-9.11 1.27A9.2 9.2 0 0 1 -9.11 -1.27L-11.74 -2.47A12 12 0 0 1 -10.95 -4.90L-8.12 -4.33A9.2 9.2 0 0 1 -6.63 -6.38L-8.05 -8.90A12 12 0 0 1 -5.98 -10.40L-4.02 -8.27A9.2 9.2 0 0 1 -1.61 -9.06Z M0 -4.2A4.2 4.2 0 1 0 0 4.2A4.2 4.2 0 1 0 0 -4.2Z"/>
+      </symbol>
+<radialGradient id="metal" gradientUnits="userSpaceOnUse" r="100">
+        <stop offset=".2" stop-color="#1c1c1c"/><stop offset=".62" stop-color="#262626"/><stop offset="1" stop-color="#161616"/>
+      </radialGradient>
+      <!-- ржавчина: крупные пятна × мелкая крошка → рампа от тёмно-бурого к охре -->
+      <filter id="rustTex" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="11" result="c"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="5" result="f"/>
+        <feComposite in="c" in2="f" operator="arithmetic" k2=".8" k3=".35" k4="-.08" result="m"/>
+        <feColorMatrix in="m" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  1 0 0 0 0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues=".10 .26 .52 .78 .90"/>
+          <feFuncG type="table" tableValues=".05 .12 .28 .52 .66"/>
+          <feFuncB type="table" tableValues=".03 .05 .09 .17 .24"/>
+          <feFuncA type="table" tableValues="0 0 .5 .95 1"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <a class="skip" href="#main">к содержимому</a>
+
+  <!-- ======= HEADER ======= -->
+  <header class="header" id="top-bar">
+    <div class="header__brand">
+      <button class="logo-gear" type="button" aria-label="Шестерёнка" data-gear>
+        <svg aria-hidden="true"><use href="#gear-logo"/></svg>
+      </button>
+      <a class="wordmark" href="#top">clockwork<span>&nbsp;</span>code</a>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <a href="#about"><span>[01]</span> обо мне</a>
+      <a href="#works"><span>[02]</span> работы</a>
+      <a href="#price"><span>[03]</span> прайс</a>
+      <a href="#contact"><span>[04]</span> связь</a>
+    </nav>
+
+    <a class="btn btn--accent btn--sm header__cta" href="#contact">заказать</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" data-burger>
+      <span class="burger__label">меню</span>
+      <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- ======= HERO ======= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+
+      <div class="hero__gear" aria-hidden="true">
+        <svg class="hero__gear-svg" viewBox="-150 -112 262 312">
+          <circle class="g-dial" r="108"/>
+          <circle class="g-dial g-dial--fine" r="106"/>
+        </svg>
+        <svg class="gear-layer" style="left:17.557%;top:2.564%;width:79.389%" viewBox="-104 -104 208 208" data-gear-big><g class="g-big">
+  <defs>
+   <path id="bigBody" fill-rule="evenodd" d="M-8.56 -83.56L-6.28 -99.80A100 100 0 0 1 6.28 -99.80L8.56 -83.56A84 84 0 0 1 24.07 -80.48L24.07 -80.48L32.39 -94.61A100 100 0 0 1 43.99 -89.80L39.89 -73.93A84 84 0 0 1 53.03 -65.14L53.03 -65.14L66.13 -75.01A100 100 0 0 1 75.01 -66.13L65.14 -53.03A84 84 0 0 1 73.93 -39.89L73.93 -39.89L89.80 -43.99A100 100 0 0 1 94.61 -32.39L80.48 -24.07A84 84 0 0 1 83.56 -8.56L83.56 -8.56L99.80 -6.28A100 100 0 0 1 99.80 6.28L83.56 8.56A84 84 0 0 1 80.48 24.07L80.48 24.07L94.61 32.39A100 100 0 0 1 89.80 43.99L73.93 39.89A84 84 0 0 1 65.14 53.03L65.14 53.03L75.01 66.13A100 100 0 0 1 66.13 75.01L53.03 65.14A84 84 0 0 1 39.89 73.93L39.89 73.93L43.99 89.80A100 100 0 0 1 32.39 94.61L24.07 80.48A84 84 0 0 1 8.56 83.56L8.56 83.56L6.28 99.80A100 100 0 0 1 -6.28 99.80L-8.56 83.56A84 84 0 0 1 -24.07 80.48L-24.07 80.48L-32.39 94.61A100 100 0 0 1 -43.99 89.80L-39.89 73.93A84 84 0 0 1 -53.03 65.14L-53.03 65.14L-66.13 75.01A100 100 0 0 1 -75.01 66.13L-65.14 53.03A84 84 0 0 1 -73.93 39.89L-73.93 39.89L-89.80 43.99A100 100 0 0 1 -94.61 32.39L-80.48 24.07A84 84 0 0 1 -83.56 8.56L-83.56 8.56L-99.80 6.28A100 100 0 0 1 -99.80 -6.28L-83.56 -8.56A84 84 0 0 1 -80.48 -24.07L-80.48 -24.07L-94.61 -32.39A100 100 0 0 1 -89.80 -43.99L-73.93 -39.89A84 84 0 0 1 -65.14 -53.03L-65.14 -53.03L-75.01 -66.13A100 100 0 0 1 -66.13 -75.01L-53.03 -65.14A84 84 0 0 1 -39.89 -73.93L-39.89 -73.93L-43.99 -89.80A100 100 0 0 1 -32.39 -94.61L-24.07 -80.48A84 84 0 0 1 -8.56 -83.56Z M23.33 -27.41L43.49 -62.33A76 76 0 0 1 75.72 -6.50L35.41 -6.50A36 36 0 0 0 23.33 -27.41ZM35.41 6.50L75.72 6.50A76 76 0 0 1 43.49 62.33L23.33 27.41A36 36 0 0 0 35.41 6.50ZM12.08 33.91L32.23 68.83A76 76 0 0 1 -32.23 68.83L-12.08 33.91A36 36 0 0 0 12.08 33.91ZM-23.33 27.41L-43.49 62.33A76 76 0 0 1 -75.72 6.50L-35.41 6.50A36 36 0 0 0 -23.33 27.41ZM-35.41 -6.50L-75.72 -6.50A76 76 0 0 1 -43.49 -62.33L-23.33 -27.41A36 36 0 0 0 -35.41 -6.50ZM-12.08 -33.91L-32.23 -68.83A76 76 0 0 1 32.23 -68.83L12.08 -33.91A36 36 0 0 0 -12.08 -33.91Z"/>
+   <clipPath id="bigClip"><use href="#bigBody"/></clipPath>
+   <filter id="bigEdgeBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.50"/></filter>
+   <mask id="bigRustMask" maskUnits="userSpaceOnUse" x="-106" y="-106" width="212" height="212">
+    <rect x="-106" y="-106" width="212" height="212" fill="#000"/>
+    <use href="#bigBody" fill="#fff" fill-opacity=".22"/>
+    <use href="#bigBody" fill="none" stroke="#fff" stroke-width="11.0" filter="url(#bigEdgeBlur)"/>
+    <circle r="31" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5.0" filter="url(#bigEdgeBlur)"/>
+   </mask>
+  </defs>
+  <use class="g-body" href="#bigBody"/>
+  <g class="g-lathe"><circle r="38"/><circle r="40.4"/><circle r="42.8"/><circle r="45.199999999999996"/><circle r="47.599999999999994"/><circle r="49.99999999999999"/><circle r="52.39999999999999"/><circle r="54.79999999999999"/><circle r="57.19999999999999"/><circle r="59.59999999999999"/><circle r="61.999999999999986"/><circle r="64.39999999999999"/><circle r="66.8"/><circle r="69.2"/><circle r="71.60000000000001"/></g>
+  <g clip-path="url(#bigClip)" mask="url(#bigRustMask)">
+   <rect x="-106" y="-106" width="212" height="212" filter="url(#rustTex)"/>
+  </g>
+  <circle class="g-rim" r="76"/><circle class="g-rim g-rim--in" r="36"/>
+  <circle class="g-hub" r="30"/>
+  <circle class="g-acc" r="27"/>
+  <g class="g-bolt"><circle cx="19.05" cy="11.00" r="2.6999999999999997"/><circle cx="0.00" cy="22.00" r="2.6999999999999997"/><circle cx="-19.05" cy="11.00" r="2.6999999999999997"/><circle cx="-19.05" cy="-11.00" r="2.6999999999999997"/><circle cx="-0.00" cy="-22.00" r="2.6999999999999997"/><circle cx="19.05" cy="-11.00" r="2.6999999999999997"/></g>
+  <circle class="g-bore" r="13"/><rect class="g-bore" x="-2.86" y="-17.16" width="5.72" height="6.5"/>
+  <rect class="g-mark" x="-1" y="-82" width="2" height="4"/>
+ </g></svg>
+        <svg class="gear-layer" style="left:-0.405%;top:53.942%;width:51.908%" viewBox="-68 -68 136 136" data-gear-small data-phase="33.75"><g class="g-small">
+  <defs>
+   <path id="smallBody" fill-rule="evenodd" d="M-7.89 -47.85L-6.42 -63.68A64 64 0 0 1 6.42 -63.68L7.89 -47.85A48.5 48.5 0 0 1 21.75 -43.35L21.75 -43.35L32.23 -55.29A64 64 0 0 1 42.62 -47.74L34.51 -34.08A48.5 48.5 0 0 1 43.07 -22.29L43.07 -22.29L58.58 -25.79A64 64 0 0 1 62.55 -13.57L47.95 -7.29A48.5 48.5 0 0 1 47.95 7.29L47.95 7.29L62.55 13.57A64 64 0 0 1 58.58 25.79L43.07 22.29A48.5 48.5 0 0 1 34.51 34.08L34.51 34.08L42.62 47.74A64 64 0 0 1 32.23 55.29L21.75 43.35A48.5 48.5 0 0 1 7.89 47.85L7.89 47.85L6.42 63.68A64 64 0 0 1 -6.42 63.68L-7.89 47.85A48.5 48.5 0 0 1 -21.75 43.35L-21.75 43.35L-32.23 55.29A64 64 0 0 1 -42.62 47.74L-34.51 34.08A48.5 48.5 0 0 1 -43.07 22.29L-43.07 22.29L-58.58 25.79A64 64 0 0 1 -62.55 13.57L-47.95 7.29A48.5 48.5 0 0 1 -47.95 -7.29L-47.95 -7.29L-62.55 -13.57A64 64 0 0 1 -58.58 -25.79L-43.07 -22.29A48.5 48.5 0 0 1 -34.51 -34.08L-34.51 -34.08L-42.62 -47.74A64 64 0 0 1 -32.23 -55.29L-21.75 -43.35A48.5 48.5 0 0 1 -7.89 -47.85Z M16.90 -15.60L28.19 -31.14A42 42 0 0 1 41.11 8.62L22.84 2.69A23 23 0 0 0 16.90 -15.60ZM20.06 11.25L38.32 17.18A42 42 0 0 1 4.50 41.76L4.50 22.56A23 23 0 0 0 20.06 11.25ZM-4.50 22.56L-4.50 41.76A42 42 0 0 1 -38.32 17.18L-20.06 11.25A23 23 0 0 0 -4.50 22.56ZM-22.84 2.69L-41.11 8.62A42 42 0 0 1 -28.19 -31.14L-16.90 -15.60A23 23 0 0 0 -22.84 2.69ZM-9.62 -20.89L-20.90 -36.43A42 42 0 0 1 20.90 -36.43L9.62 -20.89A23 23 0 0 0 -9.62 -20.89Z"/>
+   <clipPath id="smallClip"><use href="#smallBody"/></clipPath>
+   <filter id="smallEdgeBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.24"/></filter>
+   <mask id="smallRustMask" maskUnits="userSpaceOnUse" x="-70" y="-70" width="140" height="140">
+    <rect x="-70" y="-70" width="140" height="140" fill="#000"/>
+    <use href="#smallBody" fill="#fff" fill-opacity=".22"/>
+    <use href="#smallBody" fill="none" stroke="#fff" stroke-width="7.0" filter="url(#smallEdgeBlur)"/>
+    <circle r="18" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.2" filter="url(#smallEdgeBlur)"/>
+   </mask>
+  </defs>
+  <use class="g-body" href="#smallBody"/>
+  <g class="g-lathe"><circle r="25"/><circle r="27.4"/><circle r="29.799999999999997"/><circle r="32.199999999999996"/><circle r="34.599999999999994"/><circle r="36.99999999999999"/><circle r="39.39999999999999"/></g>
+  <g clip-path="url(#smallClip)" mask="url(#smallRustMask)">
+   <rect x="-70" y="-70" width="140" height="140" filter="url(#rustTex)"/>
+  </g>
+  <circle class="g-rim" r="42"/><circle class="g-rim g-rim--in" r="23"/>
+  <circle class="g-hub" r="17"/>
+  <circle class="g-acc" r="14"/>
+  <g class="g-bolt"><circle cx="10.11" cy="7.35" r="1.53"/><circle cx="-3.86" cy="11.89" r="1.53"/><circle cx="-12.50" cy="0.00" r="1.53"/><circle cx="-3.86" cy="-11.89" r="1.53"/><circle cx="10.11" cy="-7.35" r="1.53"/></g>
+  <circle class="g-bore" r="7"/><rect class="g-bore" x="-1.54" y="-9.24" width="3.08" height="3.5"/>
+  <rect class="g-mark" x="-1" y="-46.5" width="2" height="2.5"/>
+ </g></svg>
+      </div>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__word">Clockwork</span>
+        <span class="hero__word">Code</span>
+      </h1>
+
+      <div class="hero__foot">
+        <p class="hero__lead">Делаю сайты, которые работают как механизм. От вёрстки по макету до запуска на сервере.</p>
+        <a class="btn btn--accent btn--lg" href="#contact">Обсудить проект <span aria-hidden="true">-&gt;</span></a>
+      </div>
+    </section>
+
+    <!-- ======= MARQUEE (декоративная бегущая строка) ======= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__scale"><div class="marquee__track">
+        <div class="stamp">
+          <span>вёрстка — бэкенд — боты — docker — vps — </span>
+          <span>вёрстка — бэкенд — боты — docker — vps — </span>
+          <span>вёрстка — бэкенд — боты — docker — vps — </span>
+        </div>
+        <div class="stamp">
+          <span>вёрстка — бэкенд — боты — docker — vps — </span>
+          <span>вёрстка — бэкенд — боты — docker — vps — </span>
+          <span>вёрстка — бэкенд — боты — docker — vps — </span>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- ======= [01] ОБО МНЕ ======= -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <h2 class="section__title" id="about-title"><span class="idx">[01]</span> <span class="tall">кто за этим стоит</span></h2>
+
+      <dl class="spec">
+        <div class="spec__row">
+          <dt>кто</dt>
+          <dd><strong class="spec__big">Лёва, 16</strong> Fullstack-разработчик: пишу код от интерфейса до сервера, на котором он работает.</dd>
+        </div>
+        <div class="spec__row">
+          <dt>чем занимаюсь</dt>
+          <dd>Разрабатываю сайты (фронтенд и бэкенд), делаю Telegram-ботов, разворачиваю и поддерживаю проекты на Linux VPS в Docker.</dd>
+        </div>
+        <div class="spec__row">
+          <dt>стек</dt>
+          <dd>
+            <ul class="chips"><li>Python</li><li>FastAPI</li><li>React</li><li>Vite</li><li>HTML/CSS/JS</li><li>Docker</li><li>Linux</li><li>C++</li></ul>
+          </dd>
+        </div>
+        <div class="spec__row">
+          <dt>как работаю</dt>
+          <dd>
+            <ol class="flow">
+              <li><b>задача</b>разбираю, что сайт должен делать</li>
+              <li><b>макет</b>ваш или делаю сам</li>
+              <li><b>код</b>вёрстка, логика, бэкенд</li>
+              <li><b>запуск</b>сервер, домен, SSL</li>
+              <li><b>поддержка</b>по желанию</li>
+            </ol>
+          </dd>
+        </div>
+        <div class="spec__row">
+          <dt>прокачка</dt>
+          <dd>Решаю олимпиадные задачи по программированию. Цель — Computer Science в европейском вузе и сильные, нестандартные веб-продукты параллельно.</dd>
+        </div>
+        <div class="spec__row spec__row--fun">
+          <dt>fun fact</dt>
+          <dd>Когда не пишу код — играю на электрогитаре и делаю биты. Продаю их под ником <span class="hl">@prodbykwiz</span>, а сайт для них — первый кейс ниже.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ======= [02] КЕЙСЫ ======= -->
+    <section class="section works" id="works" aria-labelledby="works-title">
+      <h2 class="section__title" id="works-title"><span class="idx">[02]</span> <span class="tall">кейсы</span></h2>
+
+      <!--
+        Как подставить реальный скриншот: замени содержимое <div class="case__media">
+        на  <img class="case__img" src="assets/works/имя.webp" alt="Описание" loading="lazy" width="1600" height="1000">
+        Как добавить ссылку: внутрь .case__body добавь
+            <a class="case__link" href="https://..." target="_blank" rel="noopener">открыть -&gt;</a>
+      -->
+      <div class="works__grid">
+        <!-- CASE 01 -->
+        <article class="case case--a">
+          <div class="case__media">
+            <div class="mock mock--beats">
+              <div class="mock__stack" aria-hidden="true"><b>prod</b><b>prod</b><b>prod</b></div>
+              <div class="mock__beats">
+                <div class="beat"><span>01</span><span>night drive</span><span>140 bpm</span></div>
+                <div class="beat is-on"><span>02</span><span>rust</span><span>92 bpm</span></div>
+                <div class="beat"><span>03</span><span>cold room</span><span>128 bpm</span></div>
+              </div>
+              <div class="player">
+                <span class="player__btn" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1L9 5L2 9Z"/></svg></span>
+                <span class="player__wave" aria-hidden="true"></span>
+                <span class="player__time">01:12 / 02:48</span>
+              </div>
+            </div>
+          </div>
+          <div class="case__body">
+            <h3 class="case__title">Beat Store Landing</h3>
+            <p class="case__desc">Личный сайт для продажи битов с кастомным MP3 мини-плеером, собранный по макету из Figma.</p>
+            <p class="case__stack">HTML/CSS/JS · GitHub Pages</p>
+          </div>
+        </article>
+
+        <!-- CASE 02 -->
+        <article class="case case--b">
+          <div class="case__media">
+            <div class="mock mock--editor">
+              <div class="editor__bar"><i></i><i></i><i></i><span>video-maker</span></div>
+              <div class="editor__view"><span>render 64%</span></div>
+              <div class="editor__tl">
+                <span style="--s:0;--w:38"></span><span style="--s:40;--w:24"></span><span style="--s:66;--w:30"></span>
+                <span style="--s:8;--w:52"></span><span style="--s:62;--w:20"></span>
+                <span style="--s:0;--w:90" class="is-audio"></span>
+              </div>
+            </div>
+          </div>
+          <div class="case__body">
+            <h3 class="case__title">YouTube Video Maker</h3>
+            <p class="case__desc">Десктоп-приложение для автоматизации создания видео.</p>
+            <p class="case__stack">React · Vite · Tailwind · FastAPI · FFmpeg</p>
+          </div>
+        </article>
+
+        <!-- CASE 03 -->
+        <article class="case case--c">
+          <div class="case__media">
+            <pre class="mock mock--term" aria-label="Схема: список контейнеров на сервере"><span class="t-dim">root@vps:~#</span> docker ps --format "{{.Names}}  {{.Status}}"
+site-web      Up 41 days
+tg-bot        Up 41 days
+api           Up 12 days
+caddy         Up 41 days
+<span class="t-dim">root@vps:~#</span> <span class="caret">█</span></pre>
+          </div>
+          <div class="case__body">
+            <h3 class="case__title">VPS &amp; Bot Infrastructure</h3>
+            <p class="case__desc">Деплой веб-проектов, Telegram-ботов и сервисов в Docker-контейнерах на Linux VPS.</p>
+            <p class="case__stack">Docker · Linux · Python</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======= [03] ПРАЙС ======= -->
+    <section class="section price" id="price" aria-labelledby="price-title">
+      <h2 class="section__title" id="price-title"><span class="idx">[03]</span> <span class="tall">прайс</span></h2>
+
+      <ol class="tariffs">
+        <li class="tariff">
+          <div class="tariff__main">
+            <h3 class="tariff__name">По вашему макету</h3>
+            <p class="tariff__desc">Чистая адаптивная вёрстка по готовому дизайну (Figma и др.), базовая анимация и оптимизация.</p>
+          </div>
+          <p class="tariff__price"><small>от</small> 5&nbsp;000&nbsp;₽</p>
+        </li>
+        <li class="tariff">
+          <div class="tariff__main">
+            <h3 class="tariff__name">Под ключ <em>(лично под вас)</em></h3>
+            <p class="tariff__desc">Разработка концепции, дизайн, сборка фронтенда/бэкенда и запуск готового проекта.</p>
+          </div>
+          <p class="tariff__price"><small>от</small> 10&nbsp;000&nbsp;₽</p>
+        </li>
+        <li class="tariff">
+          <div class="tariff__main">
+            <h3 class="tariff__name">Поддержка на VPS</h3>
+            <p class="tariff__desc">Размещение на сервере, настройка Docker/SSL, мониторинг и техническая поддержка.</p>
+          </div>
+          <p class="tariff__price">1&nbsp;000&nbsp;₽ <small>/ мес</small></p>
+        </li>
+      </ol>
+
+      <p class="promo-hint mono">// где-то на этом сайте спрятан промокод на -25% на первую услугу. найдёшь — назови при заказе.</p>
+    </section>
+
+    <!-- ======= [04] СВЯЗЬ ======= -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="section__title" id="contact-title"><span class="idx">[04]</span> <span class="tall">связь</span></h2>
+      <p class="contact__lead">Напиши, что нужно сделать, — отвечу и предложу решение.</p>
+
+      <!-- ЗАМЕНИ: href и data-copy на свои контакты -->
+      <ul class="links">
+        <li class="link-row">
+          <a class="link-row__main" href="https://t.me/username" target="_blank" rel="noopener">
+            <span class="link-row__name">Telegram</span>
+            <span class="link-row__handle mono">@username</span>
+          </a>
+          <button class="copy" type="button" data-copy="@username">копировать</button>
+        </li>
+        <li class="link-row">
+          <a class="link-row__main" href="https://instagram.com/username" target="_blank" rel="noopener">
+            <span class="link-row__name">Instagram</span>
+            <span class="link-row__handle mono">@username</span>
+          </a>
+          <button class="copy" type="button" data-copy="@username">копировать</button>
+        </li>
+        <li class="link-row">
+          <a class="link-row__main" href="mailto:mail@example.com">
+            <span class="link-row__name">Email</span>
+            <span class="link-row__handle mono">mail@example.com</span>
+          </a>
+          <button class="copy" type="button" data-copy="mail@example.com">копировать</button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 clockwork code</span>    <a href="#top" class="footer__up">наверх ↑</a>
+  </footer>
+
+  <!-- toast -->
+  <div class="toast" role="status" aria-live="polite" data-toast hidden>
+    <p class="toast__text" data-toast-text></p>
+    <button class="toast__copy" type="button" data-toast-copy hidden>скопировать</button>
+    <button class="toast__close" type="button" aria-label="Закрыть" data-toast-close>
+      <svg viewBox="0 0 10 10"><path d="M1 1L9 9M9 1L1 9"/></svg>
+    </button>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
