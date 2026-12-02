@@ -12,7 +12,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/six-caps-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <!-- ======= SVG-библиотека: шестерёнки ======= -->
@@ -202,8 +202,8 @@
       <h2 class="section__title" id="works-title"><span class="idx">[02]</span> <span class="tall">кейсы</span></h2>
 
       <!--
-        Как подставить реальный скриншот: замени содержимое <div class="case__media">
-        на  <img class="case__img" src="assets/works/имя.webp" alt="Описание" loading="lazy" width="1600" height="1000">
+        Как подставить реальный скриншот: замени <p class="case__soon"> на
+            <img class="case__img" src="assets/works/имя.webp" alt="Описание" loading="lazy" width="1600" height="1000">
         Как добавить ссылку: внутрь .case__body добавь
             <a class="case__link" href="https://..." target="_blank" rel="noopener">открыть -&gt;</a>
       -->
@@ -211,19 +211,7 @@
         <!-- CASE 01 -->
         <article class="case case--a">
           <div class="case__media">
-            <div class="mock mock--beats">
-              <div class="mock__stack" aria-hidden="true"><b>prod</b><b>prod</b><b>prod</b></div>
-              <div class="mock__beats">
-                <div class="beat"><span>01</span><span>night drive</span><span>140 bpm</span></div>
-                <div class="beat is-on"><span>02</span><span>rust</span><span>92 bpm</span></div>
-                <div class="beat"><span>03</span><span>cold room</span><span>128 bpm</span></div>
-              </div>
-              <div class="player">
-                <span class="player__btn" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1L9 5L2 9Z"/></svg></span>
-                <span class="player__wave" aria-hidden="true"></span>
-                <span class="player__time">01:12 / 02:48</span>
-              </div>
-            </div>
+            <p class="case__soon">превью<br>пока нет</p>
           </div>
           <div class="case__body">
             <h3 class="case__title">Beat Store Landing</h3>
@@ -235,15 +223,7 @@
         <!-- CASE 02 -->
         <article class="case case--b">
           <div class="case__media">
-            <div class="mock mock--editor">
-              <div class="editor__bar"><i></i><i></i><i></i><span>video-maker</span></div>
-              <div class="editor__view"><span>render 64%</span></div>
-              <div class="editor__tl">
-                <span style="--s:0;--w:38"></span><span style="--s:40;--w:24"></span><span style="--s:66;--w:30"></span>
-                <span style="--s:8;--w:52"></span><span style="--s:62;--w:20"></span>
-                <span style="--s:0;--w:90" class="is-audio"></span>
-              </div>
-            </div>
+            <p class="case__soon">превью<br>пока нет</p>
           </div>
           <div class="case__body">
             <h3 class="case__title">YouTube Video Maker</h3>
@@ -255,12 +235,7 @@
         <!-- CASE 03 -->
         <article class="case case--c">
           <div class="case__media">
-            <pre class="mock mock--term" aria-label="Схема: список контейнеров на сервере"><span class="t-dim">root@vps:~#</span> docker ps --format "{{.Names}}  {{.Status}}"
-site-web      Up 41 days
-tg-bot        Up 41 days
-api           Up 12 days
-caddy         Up 41 days
-<span class="t-dim">root@vps:~#</span> <span class="caret">█</span></pre>
+            <p class="case__soon">превью<br>пока нет</p>
           </div>
           <div class="case__body">
             <h3 class="case__title">VPS &amp; Bot Infrastructure</h3>
@@ -306,29 +281,20 @@ caddy         Up 41 days
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <h2 class="section__title" id="contact-title"><span class="idx">[04]</span> <span class="tall">связь</span></h2>
       <p class="contact__lead">Напиши, что нужно сделать, — отвечу и предложу решение.</p>
-
-      <!-- ЗАМЕНИ: href и data-copy на свои контакты -->
       <ul class="links">
         <li class="link-row">
-          <a class="link-row__main" href="https://t.me/username" target="_blank" rel="noopener">
+          <a class="link-row__main" href="https://t.me/againbored" target="_blank" rel="noopener">
             <span class="link-row__name">Telegram</span>
-            <span class="link-row__handle mono">@username</span>
+            <span class="link-row__handle mono">@againbored</span>
           </a>
-          <button class="copy" type="button" data-copy="@username">копировать</button>
+          <button class="copy" type="button" data-copy="@againbored">копировать</button>
         </li>
         <li class="link-row">
-          <a class="link-row__main" href="https://instagram.com/username" target="_blank" rel="noopener">
-            <span class="link-row__name">Instagram</span>
-            <span class="link-row__handle mono">@username</span>
-          </a>
-          <button class="copy" type="button" data-copy="@username">копировать</button>
-        </li>
-        <li class="link-row">
-          <a class="link-row__main" href="mailto:mail@example.com">
+          <a class="link-row__main" href="mailto:prodbykwiz@gmail.com">
             <span class="link-row__name">Email</span>
-            <span class="link-row__handle mono">mail@example.com</span>
+            <span class="link-row__handle mono">prodbykwiz@gmail.com</span>
           </a>
-          <button class="copy" type="button" data-copy="mail@example.com">копировать</button>
+          <button class="copy" type="button" data-copy="prodbykwiz@gmail.com">копировать</button>
         </li>
       </ul>
     </section>
@@ -347,6 +313,6 @@ caddy         Up 41 days
     </button>
   </div>
 
-  <script src="main.js" defer></script>
+  <script src="main.js?v=2" defer></script>
 </body>
 </html>
